@@ -10,33 +10,487 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
+import { Route as CompanyRouteRouteImport } from './routes/company/route'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CorporateRouteImport } from './routes/corporate'
+import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
+import { Route as FamilyRouteImport } from './routes/family'
+import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as SecurityRouteImport } from './routes/security'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAlertsRouteImport } from './routes/admin/alerts'
+import { Route as AdminAuditRouteImport } from './routes/admin/audit'
+import { Route as AdminDevicesRouteImport } from './routes/admin/devices'
+import { Route as AdminOrganizationsRouteImport } from './routes/admin/organizations'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as CompanyIndexRouteImport } from './routes/company/index'
+import { Route as CompanyDashboardRouteImport } from './routes/company/dashboard'
+import { Route as CompanyEmployeesRouteImport } from './routes/company/employees'
+import { Route as CompanyGeofencesRouteImport } from './routes/company/geofences'
+import { Route as CompanyMapRouteImport } from './routes/company/map'
+import { Route as CompanyReportsRouteImport } from './routes/company/reports'
+import { Route as CompanySettingsRouteImport } from './routes/company/settings'
+import { Route as CompanyTeamsRouteImport } from './routes/company/teams'
+import { Route as CompanyVisitsRouteImport } from './routes/company/visits'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as DashboardAlertsRouteImport } from './routes/dashboard/alerts'
+import { Route as DashboardDevicesRouteImport } from './routes/dashboard/devices'
+import { Route as DashboardGeofencesRouteImport } from './routes/dashboard/geofences'
+import { Route as DashboardHistoryRouteImport } from './routes/dashboard/history'
+import { Route as DashboardMapRouteImport } from './routes/dashboard/map'
+import { Route as DashboardPeopleRouteImport } from './routes/dashboard/people'
+import { Route as DashboardReportsRouteImport } from './routes/dashboard/reports'
+import { Route as DashboardSettingsRouteImport } from './routes/dashboard/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanyRouteRoute = CompanyRouteRouteImport.update({
+  id: '/company',
+  path: '/company',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CorporateRoute = CorporateRouteImport.update({
+  id: '/corporate',
+  path: '/corporate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRouteRoute = DashboardRouteRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FamilyRoute = FamilyRouteImport.update({
+  id: '/family',
+  path: '/family',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeaturesRoute = FeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminAlertsRoute = AdminAlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminAuditRoute = AdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDevicesRoute = AdminDevicesRouteImport.update({
+  id: '/devices',
+  path: '/devices',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminOrganizationsRoute = AdminOrganizationsRouteImport.update({
+  id: '/organizations',
+  path: '/organizations',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const CompanyIndexRoute = CompanyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CompanyRouteRoute,
+} as any)
+const CompanyDashboardRoute = CompanyDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => CompanyRouteRoute,
+} as any)
+const CompanyEmployeesRoute = CompanyEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => CompanyRouteRoute,
+} as any)
+const CompanyGeofencesRoute = CompanyGeofencesRouteImport.update({
+  id: '/geofences',
+  path: '/geofences',
+  getParentRoute: () => CompanyRouteRoute,
+} as any)
+const CompanyMapRoute = CompanyMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => CompanyRouteRoute,
+} as any)
+const CompanyReportsRoute = CompanyReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => CompanyRouteRoute,
+} as any)
+const CompanySettingsRoute = CompanySettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => CompanyRouteRoute,
+} as any)
+const CompanyTeamsRoute = CompanyTeamsRouteImport.update({
+  id: '/teams',
+  path: '/teams',
+  getParentRoute: () => CompanyRouteRoute,
+} as any)
+const CompanyVisitsRoute = CompanyVisitsRouteImport.update({
+  id: '/visits',
+  path: '/visits',
+  getParentRoute: () => CompanyRouteRoute,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardAlertsRoute = DashboardAlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardDevicesRoute = DashboardDevicesRouteImport.update({
+  id: '/devices',
+  path: '/devices',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardGeofencesRoute = DashboardGeofencesRouteImport.update({
+  id: '/geofences',
+  path: '/geofences',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardHistoryRoute = DashboardHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardMapRoute = DashboardMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardPeopleRoute = DashboardPeopleRouteImport.update({
+  id: '/people',
+  path: '/people',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardReportsRoute = DashboardReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardSettingsRoute = DashboardSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/company': typeof CompanyRouteRouteWithChildren
+  '/dashboard': typeof DashboardRouteRouteWithChildren
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/corporate': typeof CorporateRoute
+  '/family': typeof FamilyRoute
+  '/features': typeof FeaturesRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/security': typeof SecurityRoute
+  '/admin/alerts': typeof AdminAlertsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/devices': typeof AdminDevicesRoute
+  '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/company/dashboard': typeof CompanyDashboardRoute
+  '/company/employees': typeof CompanyEmployeesRoute
+  '/company/geofences': typeof CompanyGeofencesRoute
+  '/company/map': typeof CompanyMapRoute
+  '/company/reports': typeof CompanyReportsRoute
+  '/company/settings': typeof CompanySettingsRoute
+  '/company/teams': typeof CompanyTeamsRoute
+  '/company/visits': typeof CompanyVisitsRoute
+  '/dashboard/alerts': typeof DashboardAlertsRoute
+  '/dashboard/devices': typeof DashboardDevicesRoute
+  '/dashboard/geofences': typeof DashboardGeofencesRoute
+  '/dashboard/history': typeof DashboardHistoryRoute
+  '/dashboard/map': typeof DashboardMapRoute
+  '/dashboard/people': typeof DashboardPeopleRoute
+  '/dashboard/reports': typeof DashboardReportsRoute
+  '/dashboard/settings': typeof DashboardSettingsRoute
+  '/admin/': typeof AdminIndexRoute
+  '/company/': typeof CompanyIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/corporate': typeof CorporateRoute
+  '/family': typeof FamilyRoute
+  '/features': typeof FeaturesRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/security': typeof SecurityRoute
+  '/admin/alerts': typeof AdminAlertsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/devices': typeof AdminDevicesRoute
+  '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/company/dashboard': typeof CompanyDashboardRoute
+  '/company/employees': typeof CompanyEmployeesRoute
+  '/company/geofences': typeof CompanyGeofencesRoute
+  '/company/map': typeof CompanyMapRoute
+  '/company/reports': typeof CompanyReportsRoute
+  '/company/settings': typeof CompanySettingsRoute
+  '/company/teams': typeof CompanyTeamsRoute
+  '/company/visits': typeof CompanyVisitsRoute
+  '/dashboard/alerts': typeof DashboardAlertsRoute
+  '/dashboard/devices': typeof DashboardDevicesRoute
+  '/dashboard/geofences': typeof DashboardGeofencesRoute
+  '/dashboard/history': typeof DashboardHistoryRoute
+  '/dashboard/map': typeof DashboardMapRoute
+  '/dashboard/people': typeof DashboardPeopleRoute
+  '/dashboard/reports': typeof DashboardReportsRoute
+  '/dashboard/settings': typeof DashboardSettingsRoute
+  '/admin': typeof AdminIndexRoute
+  '/company': typeof CompanyIndexRoute
+  '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/company': typeof CompanyRouteRouteWithChildren
+  '/dashboard': typeof DashboardRouteRouteWithChildren
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/corporate': typeof CorporateRoute
+  '/family': typeof FamilyRoute
+  '/features': typeof FeaturesRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/security': typeof SecurityRoute
+  '/admin/alerts': typeof AdminAlertsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/devices': typeof AdminDevicesRoute
+  '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/company/dashboard': typeof CompanyDashboardRoute
+  '/company/employees': typeof CompanyEmployeesRoute
+  '/company/geofences': typeof CompanyGeofencesRoute
+  '/company/map': typeof CompanyMapRoute
+  '/company/reports': typeof CompanyReportsRoute
+  '/company/settings': typeof CompanySettingsRoute
+  '/company/teams': typeof CompanyTeamsRoute
+  '/company/visits': typeof CompanyVisitsRoute
+  '/dashboard/alerts': typeof DashboardAlertsRoute
+  '/dashboard/devices': typeof DashboardDevicesRoute
+  '/dashboard/geofences': typeof DashboardGeofencesRoute
+  '/dashboard/history': typeof DashboardHistoryRoute
+  '/dashboard/map': typeof DashboardMapRoute
+  '/dashboard/people': typeof DashboardPeopleRoute
+  '/dashboard/reports': typeof DashboardReportsRoute
+  '/dashboard/settings': typeof DashboardSettingsRoute
+  '/admin/': typeof AdminIndexRoute
+  '/company/': typeof CompanyIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/company'
+    | '/dashboard'
+    | '/about'
+    | '/contact'
+    | '/corporate'
+    | '/family'
+    | '/features'
+    | '/forgot-password'
+    | '/login'
+    | '/register'
+    | '/security'
+    | '/admin/alerts'
+    | '/admin/audit'
+    | '/admin/devices'
+    | '/admin/organizations'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/company/dashboard'
+    | '/company/employees'
+    | '/company/geofences'
+    | '/company/map'
+    | '/company/reports'
+    | '/company/settings'
+    | '/company/teams'
+    | '/company/visits'
+    | '/dashboard/alerts'
+    | '/dashboard/devices'
+    | '/dashboard/geofences'
+    | '/dashboard/history'
+    | '/dashboard/map'
+    | '/dashboard/people'
+    | '/dashboard/reports'
+    | '/dashboard/settings'
+    | '/admin/'
+    | '/company/'
+    | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/corporate'
+    | '/family'
+    | '/features'
+    | '/forgot-password'
+    | '/login'
+    | '/register'
+    | '/security'
+    | '/admin/alerts'
+    | '/admin/audit'
+    | '/admin/devices'
+    | '/admin/organizations'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/company/dashboard'
+    | '/company/employees'
+    | '/company/geofences'
+    | '/company/map'
+    | '/company/reports'
+    | '/company/settings'
+    | '/company/teams'
+    | '/company/visits'
+    | '/dashboard/alerts'
+    | '/dashboard/devices'
+    | '/dashboard/geofences'
+    | '/dashboard/history'
+    | '/dashboard/map'
+    | '/dashboard/people'
+    | '/dashboard/reports'
+    | '/dashboard/settings'
+    | '/admin'
+    | '/company'
+    | '/dashboard'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/company'
+    | '/dashboard'
+    | '/about'
+    | '/contact'
+    | '/corporate'
+    | '/family'
+    | '/features'
+    | '/forgot-password'
+    | '/login'
+    | '/register'
+    | '/security'
+    | '/admin/alerts'
+    | '/admin/audit'
+    | '/admin/devices'
+    | '/admin/organizations'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/company/dashboard'
+    | '/company/employees'
+    | '/company/geofences'
+    | '/company/map'
+    | '/company/reports'
+    | '/company/settings'
+    | '/company/teams'
+    | '/company/visits'
+    | '/dashboard/alerts'
+    | '/dashboard/devices'
+    | '/dashboard/geofences'
+    | '/dashboard/history'
+    | '/dashboard/map'
+    | '/dashboard/people'
+    | '/dashboard/reports'
+    | '/dashboard/settings'
+    | '/admin/'
+    | '/company/'
+    | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  CompanyRouteRoute: typeof CompanyRouteRouteWithChildren
+  DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  CorporateRoute: typeof CorporateRoute
+  FamilyRoute: typeof FamilyRoute
+  FeaturesRoute: typeof FeaturesRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
+  SecurityRoute: typeof SecurityRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +502,362 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company': {
+      id: '/company'
+      path: '/company'
+      fullPath: '/company'
+      preLoaderRoute: typeof CompanyRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/corporate': {
+      id: '/corporate'
+      path: '/corporate'
+      fullPath: '/corporate'
+      preLoaderRoute: typeof CorporateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/family': {
+      id: '/family'
+      path: '/family'
+      fullPath: '/family'
+      preLoaderRoute: typeof FamilyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/alerts': {
+      id: '/admin/alerts'
+      path: '/alerts'
+      fullPath: '/admin/alerts'
+      preLoaderRoute: typeof AdminAlertsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/audit': {
+      id: '/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AdminAuditRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/devices': {
+      id: '/admin/devices'
+      path: '/devices'
+      fullPath: '/admin/devices'
+      preLoaderRoute: typeof AdminDevicesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/organizations': {
+      id: '/admin/organizations'
+      path: '/organizations'
+      fullPath: '/admin/organizations'
+      preLoaderRoute: typeof AdminOrganizationsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/company/': {
+      id: '/company/'
+      path: '/'
+      fullPath: '/company/'
+      preLoaderRoute: typeof CompanyIndexRouteImport
+      parentRoute: typeof CompanyRouteRoute
+    }
+    '/company/dashboard': {
+      id: '/company/dashboard'
+      path: '/dashboard'
+      fullPath: '/company/dashboard'
+      preLoaderRoute: typeof CompanyDashboardRouteImport
+      parentRoute: typeof CompanyRouteRoute
+    }
+    '/company/employees': {
+      id: '/company/employees'
+      path: '/employees'
+      fullPath: '/company/employees'
+      preLoaderRoute: typeof CompanyEmployeesRouteImport
+      parentRoute: typeof CompanyRouteRoute
+    }
+    '/company/geofences': {
+      id: '/company/geofences'
+      path: '/geofences'
+      fullPath: '/company/geofences'
+      preLoaderRoute: typeof CompanyGeofencesRouteImport
+      parentRoute: typeof CompanyRouteRoute
+    }
+    '/company/map': {
+      id: '/company/map'
+      path: '/map'
+      fullPath: '/company/map'
+      preLoaderRoute: typeof CompanyMapRouteImport
+      parentRoute: typeof CompanyRouteRoute
+    }
+    '/company/reports': {
+      id: '/company/reports'
+      path: '/reports'
+      fullPath: '/company/reports'
+      preLoaderRoute: typeof CompanyReportsRouteImport
+      parentRoute: typeof CompanyRouteRoute
+    }
+    '/company/settings': {
+      id: '/company/settings'
+      path: '/settings'
+      fullPath: '/company/settings'
+      preLoaderRoute: typeof CompanySettingsRouteImport
+      parentRoute: typeof CompanyRouteRoute
+    }
+    '/company/teams': {
+      id: '/company/teams'
+      path: '/teams'
+      fullPath: '/company/teams'
+      preLoaderRoute: typeof CompanyTeamsRouteImport
+      parentRoute: typeof CompanyRouteRoute
+    }
+    '/company/visits': {
+      id: '/company/visits'
+      path: '/visits'
+      fullPath: '/company/visits'
+      preLoaderRoute: typeof CompanyVisitsRouteImport
+      parentRoute: typeof CompanyRouteRoute
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/alerts': {
+      id: '/dashboard/alerts'
+      path: '/alerts'
+      fullPath: '/dashboard/alerts'
+      preLoaderRoute: typeof DashboardAlertsRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/devices': {
+      id: '/dashboard/devices'
+      path: '/devices'
+      fullPath: '/dashboard/devices'
+      preLoaderRoute: typeof DashboardDevicesRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/geofences': {
+      id: '/dashboard/geofences'
+      path: '/geofences'
+      fullPath: '/dashboard/geofences'
+      preLoaderRoute: typeof DashboardGeofencesRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/history': {
+      id: '/dashboard/history'
+      path: '/history'
+      fullPath: '/dashboard/history'
+      preLoaderRoute: typeof DashboardHistoryRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/map': {
+      id: '/dashboard/map'
+      path: '/map'
+      fullPath: '/dashboard/map'
+      preLoaderRoute: typeof DashboardMapRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/people': {
+      id: '/dashboard/people'
+      path: '/people'
+      fullPath: '/dashboard/people'
+      preLoaderRoute: typeof DashboardPeopleRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/reports': {
+      id: '/dashboard/reports'
+      path: '/reports'
+      fullPath: '/dashboard/reports'
+      preLoaderRoute: typeof DashboardReportsRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/settings': {
+      id: '/dashboard/settings'
+      path: '/settings'
+      fullPath: '/dashboard/settings'
+      preLoaderRoute: typeof DashboardSettingsRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
   }
 }
 
+interface AdminRouteRouteChildren {
+  AdminAlertsRoute: typeof AdminAlertsRoute
+  AdminAuditRoute: typeof AdminAuditRoute
+  AdminDevicesRoute: typeof AdminDevicesRoute
+  AdminOrganizationsRoute: typeof AdminOrganizationsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminAlertsRoute: AdminAlertsRoute,
+  AdminAuditRoute: AdminAuditRoute,
+  AdminDevicesRoute: AdminDevicesRoute,
+  AdminOrganizationsRoute: AdminOrganizationsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
+interface CompanyRouteRouteChildren {
+  CompanyDashboardRoute: typeof CompanyDashboardRoute
+  CompanyEmployeesRoute: typeof CompanyEmployeesRoute
+  CompanyGeofencesRoute: typeof CompanyGeofencesRoute
+  CompanyMapRoute: typeof CompanyMapRoute
+  CompanyReportsRoute: typeof CompanyReportsRoute
+  CompanySettingsRoute: typeof CompanySettingsRoute
+  CompanyTeamsRoute: typeof CompanyTeamsRoute
+  CompanyVisitsRoute: typeof CompanyVisitsRoute
+  CompanyIndexRoute: typeof CompanyIndexRoute
+}
+
+const CompanyRouteRouteChildren: CompanyRouteRouteChildren = {
+  CompanyDashboardRoute: CompanyDashboardRoute,
+  CompanyEmployeesRoute: CompanyEmployeesRoute,
+  CompanyGeofencesRoute: CompanyGeofencesRoute,
+  CompanyMapRoute: CompanyMapRoute,
+  CompanyReportsRoute: CompanyReportsRoute,
+  CompanySettingsRoute: CompanySettingsRoute,
+  CompanyTeamsRoute: CompanyTeamsRoute,
+  CompanyVisitsRoute: CompanyVisitsRoute,
+  CompanyIndexRoute: CompanyIndexRoute,
+}
+
+const CompanyRouteRouteWithChildren = CompanyRouteRoute._addFileChildren(
+  CompanyRouteRouteChildren,
+)
+
+interface DashboardRouteRouteChildren {
+  DashboardAlertsRoute: typeof DashboardAlertsRoute
+  DashboardDevicesRoute: typeof DashboardDevicesRoute
+  DashboardGeofencesRoute: typeof DashboardGeofencesRoute
+  DashboardHistoryRoute: typeof DashboardHistoryRoute
+  DashboardMapRoute: typeof DashboardMapRoute
+  DashboardPeopleRoute: typeof DashboardPeopleRoute
+  DashboardReportsRoute: typeof DashboardReportsRoute
+  DashboardSettingsRoute: typeof DashboardSettingsRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
+  DashboardAlertsRoute: DashboardAlertsRoute,
+  DashboardDevicesRoute: DashboardDevicesRoute,
+  DashboardGeofencesRoute: DashboardGeofencesRoute,
+  DashboardHistoryRoute: DashboardHistoryRoute,
+  DashboardMapRoute: DashboardMapRoute,
+  DashboardPeopleRoute: DashboardPeopleRoute,
+  DashboardReportsRoute: DashboardReportsRoute,
+  DashboardSettingsRoute: DashboardSettingsRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
+  DashboardRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
+  CompanyRouteRoute: CompanyRouteRouteWithChildren,
+  DashboardRouteRoute: DashboardRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  CorporateRoute: CorporateRoute,
+  FamilyRoute: FamilyRoute,
+  FeaturesRoute: FeaturesRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
+  SecurityRoute: SecurityRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
