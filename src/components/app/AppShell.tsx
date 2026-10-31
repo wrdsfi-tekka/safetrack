@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export function AppShell({ area }: { area: AppArea["key"] }) {
   const cfg = appAreas[area];
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const isActive = (to: string) => path === to || (to !== cfg.items[0].to && path.startsWith(to + "/"));
+  const isActive = (to: string) => path === to || (to !== cfg.items[0]!.to && path.startsWith(to + "/"));
 
   return (
     <div className="flex min-h-screen">
@@ -16,7 +16,7 @@ export function AppShell({ area }: { area: AppArea["key"] }) {
         <div className="px-5 py-5"><Logo tone="inverse" /></div>
         <div className="mx-3 mb-3 flex rounded-lg bg-sidebar-accent p-1 text-xs">
           {Object.values(appAreas).map((a) => (
-            <Link key={a.key} to={a.items[0].to} className={cn("flex-1 rounded-md py-1.5 text-center", a.key === area ? "bg-sidebar-primary font-semibold text-sidebar-primary-foreground" : "hover:text-sidebar-accent-foreground")}>
+            <Link key={a.key} to={a.items[0]!.to} className={cn("flex-1 rounded-md py-1.5 text-center", a.key === area ? "bg-sidebar-primary font-semibold text-sidebar-primary-foreground" : "hover:text-sidebar-accent-foreground")}>
               {a.title}
             </Link>
           ))}

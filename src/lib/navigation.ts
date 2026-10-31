@@ -68,4 +68,5 @@ export function findNavItem(path: string): NavItem | undefined {
     const hit = area.items.find((i) => i.to === path);
     if (hit) return hit;
   }
+  return undefined;
 }
