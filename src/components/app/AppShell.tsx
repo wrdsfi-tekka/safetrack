@@ -11,6 +11,7 @@ export function AppShell({ area }: { area: AppArea["key"] }) {
 
   return (
     <div className="flex min-h-screen">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:shadow-soft">Skip to content</a>
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground lg:flex">
         <div className="px-5 py-5"><Logo tone="inverse" /></div>
         <div className="mx-3 mb-3 flex rounded-lg bg-sidebar-accent p-1 text-xs">
@@ -38,7 +39,7 @@ export function AppShell({ area }: { area: AppArea["key"] }) {
           <p className="hidden text-sm text-muted-foreground lg:block">{cfg.subtitle}</p>
           <Link to={area === "admin" ? "/admin/alerts" : area === "company" ? "/company/visits" : "/dashboard/alerts"} aria-label="Alerts" className="rounded-full p-2 hover:bg-muted"><Bell className="h-4 w-4" /></Link>
         </header>
-        <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8"><Outlet /></main>
+        <main id="main" className="flex-1 px-4 py-6 lg:px-8 lg:py-8"><Outlet /></main>
       </div>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t bg-card lg:hidden" aria-label="Mobile navigation">

@@ -39,7 +39,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
           </nav>
         )}
       </header>
-      <main className="flex-1">{children}</main>
+      <main id="main" className="flex-1">{children}</main>
       <footer className="border-t bg-card">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-4">
           <div className="md:col-span-2">
@@ -63,8 +63,8 @@ export function PublicLayout({ children }: { children: ReactNode }) {
 
 export function PageHero({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) {
   return (
-    <section className="bg-ink-gradient text-ink-foreground">
-      <div className="grid-lines">
+    <section className="bg-ink text-ink-foreground">
+      <div>
         <div className="mx-auto max-w-6xl px-4 py-20 md:py-24">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sidebar-primary">{eyebrow}</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl">{title}</h1>
