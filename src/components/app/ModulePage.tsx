@@ -111,7 +111,7 @@ function SettingsForm() {
               <Switch id={`p-${i}`} disabled />
             </div>
           ))}
-          <p className="border-t pt-4 text-xs text-muted-foreground">History is kept for 30 days by default.</p>
+          <p className="border-t pt-4 text-xs text-muted-foreground">Retention period can be set once your account is connected.</p>
         </div>
       </Panel>
     </div>
