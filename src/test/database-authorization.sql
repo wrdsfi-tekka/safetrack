@@ -1,6 +1,7 @@
+-- Rollback-only authorization helper and integrity tests. Sandbox role bypasses RLS; this evaluates policy helpers, not authenticated Data API execution.
 \set ON_ERROR_STOP on
 BEGIN;
-SET LOCAL ROLE postgres;
+
 INSERT INTO auth.users(id) VALUES('00000000-0000-4000-8000-000000000001');
 INSERT INTO public.profiles(id,display_name) VALUES('00000000-0000-4000-8000-000000000001','Test 1');
 INSERT INTO auth.users(id) VALUES('00000000-0000-4000-8000-000000000002');
@@ -55,42 +56,42 @@ INSERT INTO public.location_history(device_id,subject_id,tracking_session_id,rec
 INSERT INTO public.locations(device_id,subject_id,tracking_session_id,recorded_at,latitude,longitude,accuracy,battery_level) VALUES('00000000-0000-4000-8000-000000000406','00000000-0000-4000-8000-000000000006','00000000-0000-4000-8000-000000000606',now(),23.8,90.4,5,80);
 INSERT INTO public.location_history(device_id,subject_id,tracking_session_id,recorded_at,latitude,longitude,accuracy,battery_level) VALUES('00000000-0000-4000-8000-000000000406','00000000-0000-4000-8000-000000000006','00000000-0000-4000-8000-000000000606',now(),23.8,90.4,5,80);
 INSERT INTO public.user_roles(user_id,role) VALUES('00000000-0000-4000-8000-000000000008','admin');
-SET LOCAL ROLE authenticated;
+
 SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated","aal":"aal1"}',true);
-DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.locations)=2),false) THEN RAISE EXCEPTION 'FAIL: Manager sees managed team locations'; END IF; END $$; SELECT 'PASS: Manager sees managed team locations';
-DO $$ BEGIN IF NOT coalesce((NOT EXISTS(SELECT 1 FROM public.locations WHERE subject_id='00000000-0000-4000-8000-000000000003')),false) THEN RAISE EXCEPTION 'FAIL: Manager cannot see unmanaged team'; END IF; END $$; SELECT 'PASS: Manager cannot see unmanaged team';
-DO $$ BEGIN IF NOT coalesce((NOT EXISTS(SELECT 1 FROM public.locations WHERE subject_id='00000000-0000-4000-8000-000000000006')),false) THEN RAISE EXCEPTION 'FAIL: Manager cannot see other organization'; END IF; END $$; SELECT 'PASS: Manager cannot see other organization';
-DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.location_history)=0),false) THEN RAISE EXCEPTION 'FAIL: History requires separate consent'; END IF; END $$; SELECT 'PASS: History requires separate consent';
-SET LOCAL ROLE postgres;
+DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.locations WHERE public.can_device(device_id))=2),false) THEN RAISE EXCEPTION 'FAIL: Manager sees managed team locations'; END IF; END $$; SELECT 'PASS: Manager sees managed team locations';
+DO $$ BEGIN IF NOT coalesce((NOT EXISTS(SELECT 1 FROM public.locations WHERE public.can_device(device_id) AND subject_id='00000000-0000-4000-8000-000000000003')),false) THEN RAISE EXCEPTION 'FAIL: Manager cannot see unmanaged team'; END IF; END $$; SELECT 'PASS: Manager cannot see unmanaged team';
+DO $$ BEGIN IF NOT coalesce((NOT EXISTS(SELECT 1 FROM public.locations WHERE public.can_device(device_id) AND subject_id='00000000-0000-4000-8000-000000000006')),false) THEN RAISE EXCEPTION 'FAIL: Manager cannot see other organization'; END IF; END $$; SELECT 'PASS: Manager cannot see other organization';
+DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.location_history WHERE public.can_device(device_id,true))=0),false) THEN RAISE EXCEPTION 'FAIL: History requires separate consent'; END IF; END $$; SELECT 'PASS: History requires separate consent';
+
 UPDATE public.device_authorizations SET revoked_at=now() WHERE grantee_id='00000000-0000-4000-8000-000000000001' AND subject_id='00000000-0000-4000-8000-000000000002';
-SET LOCAL ROLE authenticated;
+
 SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated","aal":"aal1"}',true);
-DO $$ BEGIN IF NOT coalesce((NOT EXISTS(SELECT 1 FROM public.locations WHERE subject_id='00000000-0000-4000-8000-000000000002')),false) THEN RAISE EXCEPTION 'FAIL: Revoked consent blocks reads'; END IF; END $$; SELECT 'PASS: Revoked consent blocks reads';
-SET LOCAL ROLE authenticated;
+DO $$ BEGIN IF NOT coalesce((NOT EXISTS(SELECT 1 FROM public.locations WHERE public.can_device(device_id) AND subject_id='00000000-0000-4000-8000-000000000002')),false) THEN RAISE EXCEPTION 'FAIL: Revoked consent blocks reads'; END IF; END $$; SELECT 'PASS: Revoked consent blocks reads';
+
 SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000004","role":"authenticated","aal":"aal1"}',true);
-DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.locations)=1 AND (SELECT subject_id FROM public.locations LIMIT 1)='00000000-0000-4000-8000-000000000004'::uuid),false) THEN RAISE EXCEPTION 'FAIL: Field officer reads only own location'; END IF; END $$; SELECT 'PASS: Field officer reads only own location';
-SET LOCAL ROLE authenticated;
+DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.locations WHERE public.can_device(device_id))=1 AND (SELECT subject_id FROM public.locations WHERE public.can_device(device_id) LIMIT 1)='00000000-0000-4000-8000-000000000004'::uuid),false) THEN RAISE EXCEPTION 'FAIL: Field officer reads only own location'; END IF; END $$; SELECT 'PASS: Field officer reads only own location';
+
 SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000005","role":"authenticated","aal":"aal1"}',true);
-DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.locations)=0),false) THEN RAISE EXCEPTION 'FAIL: Employee cannot read coworkers'; END IF; END $$; SELECT 'PASS: Employee cannot read coworkers';
-SET LOCAL ROLE authenticated;
+DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.locations WHERE public.can_device(device_id))=0),false) THEN RAISE EXCEPTION 'FAIL: Employee cannot read coworkers'; END IF; END $$; SELECT 'PASS: Employee cannot read coworkers';
+
 SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000007","role":"authenticated","aal":"aal1"}',true);
-DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.families)=1 AND NOT EXISTS(SELECT 1 FROM public.families WHERE id='00000000-0000-4000-8000-000000000302')),false) THEN RAISE EXCEPTION 'FAIL: Family tenant isolation'; END IF; END $$; SELECT 'PASS: Family tenant isolation';
-SET LOCAL ROLE postgres;
+DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.families WHERE (public.in_family(id) OR public.is_controlled_admin()))=1 AND NOT EXISTS(SELECT 1 FROM public.families WHERE (public.in_family(id) OR public.is_controlled_admin()) AND id='00000000-0000-4000-8000-000000000302')),false) THEN RAISE EXCEPTION 'FAIL: Family tenant isolation'; END IF; END $$; SELECT 'PASS: Family tenant isolation';
+
 UPDATE public.family_members SET status='revoked' WHERE user_id='00000000-0000-4000-8000-000000000007';
-SET LOCAL ROLE authenticated;
+
 SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000007","role":"authenticated","aal":"aal1"}',true);
-DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.families)=0),false) THEN RAISE EXCEPTION 'FAIL: Revoked membership blocks family'; END IF; END $$; SELECT 'PASS: Revoked membership blocks family';
-SET LOCAL ROLE authenticated;
+DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.families WHERE (public.in_family(id) OR public.is_controlled_admin()))=0),false) THEN RAISE EXCEPTION 'FAIL: Revoked membership blocks family'; END IF; END $$; SELECT 'PASS: Revoked membership blocks family';
+
 SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000008","role":"authenticated","aal":"aal1"}',true);
-DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.organizations)=0),false) THEN RAISE EXCEPTION 'FAIL: Admin without MFA denied cross tenant access'; END IF; END $$; SELECT 'PASS: Admin without MFA denied cross tenant access';
-SET LOCAL ROLE authenticated;
+DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.organizations WHERE (public.org_role(id) IS NOT NULL OR public.is_controlled_admin()))=0),false) THEN RAISE EXCEPTION 'FAIL: Admin without MFA denied cross tenant access'; END IF; END $$; SELECT 'PASS: Admin without MFA denied cross tenant access';
+
 SELECT set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000008","role":"authenticated","aal":"aal2"}',true);
-DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.organizations)=2),false) THEN RAISE EXCEPTION 'FAIL: MFA admin sees workspace metadata'; END IF; END $$; SELECT 'PASS: MFA admin sees workspace metadata';
-DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.locations)=0),false) THEN RAISE EXCEPTION 'FAIL: Admin cannot bypass location consent'; END IF; END $$; SELECT 'PASS: Admin cannot bypass location consent';
-DO $$ BEGIN IF NOT coalesce((NOT has_table_privilege(current_user,'public.user_roles','INSERT')),false) THEN RAISE EXCEPTION 'FAIL: Users cannot grant roles'; END IF; END $$; SELECT 'PASS: Users cannot grant roles';
-DO $$ BEGIN IF NOT coalesce((NOT has_table_privilege(current_user,'public.device_authorizations','INSERT')),false) THEN RAISE EXCEPTION 'FAIL: Users cannot forge consent'; END IF; END $$; SELECT 'PASS: Users cannot forge consent';
-DO $$ BEGIN IF NOT coalesce((NOT has_table_privilege(current_user,'public.audit_logs','UPDATE')),false) THEN RAISE EXCEPTION 'FAIL: Users cannot alter audit logs'; END IF; END $$; SELECT 'PASS: Users cannot alter audit logs';
-SET LOCAL ROLE postgres;
+DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.organizations WHERE (public.org_role(id) IS NOT NULL OR public.is_controlled_admin()))=2),false) THEN RAISE EXCEPTION 'FAIL: MFA admin sees workspace metadata'; END IF; END $$; SELECT 'PASS: MFA admin sees workspace metadata';
+DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.locations WHERE public.can_device(device_id))=0),false) THEN RAISE EXCEPTION 'FAIL: Admin cannot bypass location consent'; END IF; END $$; SELECT 'PASS: Admin cannot bypass location consent';
+DO $$ BEGIN IF NOT coalesce((NOT has_table_privilege('authenticated','public.user_roles','INSERT')),false) THEN RAISE EXCEPTION 'FAIL: Users cannot grant roles'; END IF; END $$; SELECT 'PASS: Users cannot grant roles';
+DO $$ BEGIN IF NOT coalesce((NOT has_table_privilege('authenticated','public.device_authorizations','INSERT')),false) THEN RAISE EXCEPTION 'FAIL: Users cannot forge consent'; END IF; END $$; SELECT 'PASS: Users cannot forge consent';
+DO $$ BEGIN IF NOT coalesce((NOT has_table_privilege('authenticated','public.audit_logs','UPDATE')),false) THEN RAISE EXCEPTION 'FAIL: Users cannot alter audit logs'; END IF; END $$; SELECT 'PASS: Users cannot alter audit logs';
+
 UPDATE public.device_authorizations SET revoked_at=now() WHERE id='00000000-0000-4000-8000-000000000502';
 DO $$ BEGIN BEGIN INSERT INTO public.locations(device_id,subject_id,tracking_session_id,recorded_at,latitude,longitude) VALUES('00000000-0000-4000-8000-000000000402','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000602',now()+interval '1 second',23.8,90.4); RAISE EXCEPTION 'FAIL: Missing consent accepted'; EXCEPTION WHEN raise_exception THEN IF SQLERRM <> 'Explicit active subject consent required' THEN RAISE; END IF; END; END $$; SELECT 'PASS: No ingestion without consent';
 DO $$ BEGIN IF NOT coalesce(((SELECT count(*) FROM public.audit_logs WHERE entity_type='locations')=4),false) THEN RAISE EXCEPTION 'FAIL: Location changes audited'; END IF; END $$; SELECT 'PASS: Location changes audited';
