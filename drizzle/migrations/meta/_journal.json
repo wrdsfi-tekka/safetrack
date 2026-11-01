@@ -8,6 +8,13 @@
       "when": 1793447778127,
       "tag": "0000_safetrack_relational_architecture",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793509057945,
+      "tag": "0001_tighten_scope_and_consent_validation",
+      "breakpoints": true
     }
   ]
 }
