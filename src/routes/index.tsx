@@ -16,6 +16,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Consent-based location safety for families and field workforces: live location, safe places, SOS alerts and audit logs." },
       { property: "og:title", content: "SafeTrack — Know they're safe. Know where they are." },
       { property: "og:description", content: "Consent-based location safety for families and field workforces." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
