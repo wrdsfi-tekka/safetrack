@@ -22,6 +22,13 @@
       "when": 1793688857879,
       "tag": "0002_revoke_inherited_anonymous_table_privileges",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793689207933,
+      "tag": "0003_verified_accounts_and_role_access",
+      "breakpoints": true
     }
   ]
 }
