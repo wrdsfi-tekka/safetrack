@@ -6,6 +6,10 @@ export const Route = createFileRoute("/admin/organizations")({
     meta: [
       { title: "Organizations · Admin · SafeTrack" },
       { name: "description", content: "SafeTrack admin organizations." },
+      { property: "og:title", content: "Organizations · Admin · SafeTrack" },
+      { property: "og:description", content: "SafeTrack admin organizations." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
   }),

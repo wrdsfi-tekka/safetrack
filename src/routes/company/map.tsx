@@ -6,6 +6,10 @@ export const Route = createFileRoute("/company/map")({
     meta: [
       { title: "Map · Company · SafeTrack" },
       { name: "description", content: "SafeTrack company map." },
+      { property: "og:title", content: "Map · Company · SafeTrack" },
+      { property: "og:description", content: "SafeTrack company map." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
   }),

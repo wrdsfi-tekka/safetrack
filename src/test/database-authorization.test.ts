@@ -13,7 +13,7 @@ describe('SafeTrack real PostgreSQL authorization and integrity', () => {
         CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT (auth.jwt()->>'sub')::uuid $$;
         GRANT USAGE ON SCHEMA public,auth TO anon,authenticated,service_role;
         GRANT EXECUTE ON FUNCTION auth.jwt(),auth.uid() TO anon,authenticated,service_role;`);
-      for (const file of ['0000_safetrack_relational_architecture.sql','0001_tighten_scope_and_consent_validation.sql']) {
+      for (const file of ['0000_safetrack_relational_architecture.sql','0001_tighten_scope_and_consent_validation.sql','0002_revoke_inherited_anonymous_table_privileges.sql']) {
         await db.exec(readFileSync(`drizzle/migrations/${file}`, 'utf8'));
       }
       const tests = readFileSync('src/test/database-authorization.sql', 'utf8')
