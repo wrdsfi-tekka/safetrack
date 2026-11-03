@@ -802,6 +802,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          account_status: string
           avatar_url: string | null
           created_at: string
           display_name: string
@@ -809,6 +810,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          account_status?: string
           avatar_url?: string | null
           created_at?: string
           display_name?: string
@@ -816,6 +818,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          account_status?: string
           avatar_url?: string | null
           created_at?: string
           display_name?: string
@@ -1275,6 +1278,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      account_access: { Args: never; Returns: Json }
+      account_active: { Args: never; Returns: boolean }
       can_device: { Args: { d: string; history?: boolean }; Returns: boolean }
       can_subject: {
         Args: { f: string; o: string; u: string }
@@ -1287,7 +1292,7 @@ export type Database = {
       org_role: { Args: { o: string }; Returns: string }
     }
     Enums: {
-      app_role: "admin" | "support"
+      app_role: "admin" | "support" | "super_admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1415,7 +1420,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "support"],
+      app_role: ["admin", "support", "super_admin"],
     },
   },
 } as const
