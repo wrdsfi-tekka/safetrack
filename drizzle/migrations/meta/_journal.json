@@ -15,6 +15,13 @@
       "when": 1793509057945,
       "tag": "0001_tighten_scope_and_consent_validation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793688857879,
+      "tag": "0002_revoke_inherited_anonymous_table_privileges",
+      "breakpoints": true
     }
   ]
 }
