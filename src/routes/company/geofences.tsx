@@ -6,6 +6,10 @@ export const Route = createFileRoute("/company/geofences")({
     meta: [
       { title: "Geofences · Company · SafeTrack" },
       { name: "description", content: "SafeTrack company geofences." },
+      { property: "og:title", content: "Geofences · Company · SafeTrack" },
+      { property: "og:description", content: "SafeTrack company geofences." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
   }),

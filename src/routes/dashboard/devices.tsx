@@ -6,6 +6,10 @@ export const Route = createFileRoute("/dashboard/devices")({
     meta: [
       { title: "Devices · Family · SafeTrack" },
       { name: "description", content: "SafeTrack family devices." },
+      { property: "og:title", content: "Devices · Family · SafeTrack" },
+      { property: "og:description", content: "SafeTrack family devices." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
   }),
