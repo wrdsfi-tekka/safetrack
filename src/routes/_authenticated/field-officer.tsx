@@ -7,7 +7,7 @@ import { pageMeta } from '@/components/site/InfoPage';
 import { AccountActions } from '@/components/auth/AccountActions';
 const getVisits = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
   const {data:access,error:accessError}=await context.supabase.rpc('account_access');
-  if(accessError || !access || typeof access !== 'object' || Array.isArray(access) || access.status!=='active' || !Array.isArray(access.roles) || !access.roles.includes('FIELD_OFFICER')) throw new Error('Unauthorized');
+  if(accessError || !access || typeof access !== 'object' || Array.isArray(access) || access['status']!=='active' || !Array.isArray(access['roles']) || !access['roles'].includes('FIELD_OFFICER')) throw new Error('Unauthorized');
   const {data,error}=await context.supabase.from('visits').select('id,client_name,scheduled_at,status').eq('officer_id',context.userId).order('scheduled_at'); if(error) throw new Error('Unable to load your visits'); return data;
 });
 const options = {queryKey:['my-visits'],queryFn:()=>getVisits()};

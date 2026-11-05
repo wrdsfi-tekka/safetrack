@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
+import { AccountActions } from "@/components/auth/AccountActions";
 import { publicNav } from "@/lib/navigation";
 
 export function PublicLayout({ children }: { children: ReactNode }) {
@@ -20,8 +21,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="hidden items-center gap-2 md:flex">
-            <Button asChild variant="ghost" size="sm"><Link to="/login">Sign in</Link></Button>
-            <Button asChild size="sm"><Link to="/register">Get started</Link></Button>
+            <AccountActions/>
           </div>
           <button className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
@@ -33,8 +33,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="block py-2 text-sm">{n.label}</Link>
             ))}
             <div className="mt-3 flex gap-2">
-              <Button asChild variant="outline" size="sm" className="flex-1"><Link to="/login">Sign in</Link></Button>
-              <Button asChild size="sm" className="flex-1"><Link to="/register">Get started</Link></Button>
+              <AccountActions/>
             </div>
           </nav>
         )}
