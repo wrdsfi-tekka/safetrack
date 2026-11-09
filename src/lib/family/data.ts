@@ -155,7 +155,7 @@ export function personDetailQuery(familyId: string, personId: string) {
 }
 
 /** Mutations call protected database procedures that re-check ownership, membership and consent. */
-export function useFamilyAction<V>(fn: (v: V) => Promise<{ error: { message: string } | null }>, success: string) {
+export function useFamilyAction<V>(fn: (v: V) => PromiseLike<{ error: { message: string } | null }>, success: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (v: V) => {
