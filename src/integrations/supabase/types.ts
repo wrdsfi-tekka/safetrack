@@ -368,6 +368,7 @@ export type Database = {
           expires_at: string | null
           family_id: string
           id: string
+          relationship: string | null
           role: string
           status: string
           updated_at: string
@@ -379,6 +380,7 @@ export type Database = {
           expires_at?: string | null
           family_id: string
           id?: string
+          relationship?: string | null
           role?: string
           status?: string
           updated_at?: string
@@ -390,6 +392,7 @@ export type Database = {
           expires_at?: string | null
           family_id?: string
           id?: string
+          relationship?: string | null
           role?: string
           status?: string
           updated_at?: string
@@ -1287,9 +1290,69 @@ export type Database = {
       }
       can_team: { Args: { o: string; t: string }; Returns: boolean }
       can_workspace: { Args: { f: string; o: string }; Returns: boolean }
+      create_family: { Args: { p_name: string }; Returns: string }
+      family_owner: { Args: { f: string }; Returns: boolean }
+      family_roster: {
+        Args: { p_family: string }
+        Returns: {
+          accepted_at: string
+          created_at: string
+          display_name: string
+          member_id: string
+          relationship: string
+          role: string
+          status: string
+          user_id: string
+        }[]
+      }
+      grant_device_access: {
+        Args: { p_device: string; p_grantee: string; p_history: boolean }
+        Returns: string
+      }
       in_family: { Args: { f: string }; Returns: boolean }
+      invite_family_member: {
+        Args: {
+          p_email: string
+          p_family: string
+          p_relationship: string
+          p_role: string
+        }
+        Returns: string
+      }
       is_controlled_admin: { Args: never; Returns: boolean }
+      my_family_invitations: {
+        Args: never
+        Returns: {
+          family_id: string
+          family_name: string
+          invited_at: string
+          member_id: string
+          relationship: string
+          role: string
+        }[]
+      }
       org_role: { Args: { o: string }; Returns: string }
+      register_device: {
+        Args: { p_family: string; p_label: string; p_platform: string }
+        Returns: string
+      }
+      remove_family_member: { Args: { p_member: string }; Returns: undefined }
+      respond_family_invitation: {
+        Args: { p_accept: boolean; p_member: string }
+        Returns: undefined
+      }
+      revoke_device_access: {
+        Args: { p_authorization: string }
+        Returns: undefined
+      }
+      update_family_member: {
+        Args: { p_member: string; p_relationship: string; p_role: string }
+        Returns: undefined
+      }
+      update_family_profile: {
+        Args: { p_family: string; p_name: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "support" | "super_admin"
