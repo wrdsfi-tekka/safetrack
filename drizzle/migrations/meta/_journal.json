@@ -29,6 +29,13 @@
       "when": 1793689207933,
       "tag": "0003_verified_accounts_and_role_access",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794205225926,
+      "tag": "0004_family_safety_workflows",
+      "breakpoints": true
     }
   ]
 }
