@@ -36,6 +36,13 @@
       "when": 1794205225926,
       "tag": "0004_family_safety_workflows",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794283635804,
+      "tag": "0005_enable_realtime_locations_devices",
+      "breakpoints": true
     }
   ]
 }
