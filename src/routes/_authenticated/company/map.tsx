@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePage } from "@/components/app/ModulePage";
+import { CompanyMapPage } from "@/components/company/CompanyMap";
 
 export const Route = createFileRoute("/_authenticated/company/map")({
   head: () => ({
@@ -13,5 +13,5 @@ export const Route = createFileRoute("/_authenticated/company/map")({
       { name: "robots", content: "noindex" },
     ],
   }),
-  component: () => <ModulePage path="/company/map" />,
+  component: CompanyMapPage,
 });
