@@ -75,7 +75,7 @@ export const devicesQuery = (familyId: string) =>
     },
   });
 
-export type LatestLocation = { device_id: string; subject_id: string; latitude: number; longitude: number; accuracy: number | null; battery_level: number | null; recorded_at: string };
+export type LatestLocation = { device_id: string; subject_id: string; latitude: number; longitude: number; accuracy: number | null; speed: number | null; heading: number | null; battery_level: number | null; recorded_at: string };
 
 /** Latest location per device the caller is authorized to see (consent enforced by the database). */
 export const latestLocationsQuery = (familyId: string, deviceIds: string[]) =>
@@ -85,7 +85,7 @@ export const latestLocationsQuery = (familyId: string, deviceIds: string[]) =>
     queryFn: async (): Promise<Record<string, LatestLocation>> => {
       const { data, error } = await supabase
         .from("locations")
-        .select("device_id, subject_id, latitude, longitude, accuracy, battery_level, recorded_at")
+        .select("device_id, subject_id, latitude, longitude, accuracy, speed, heading, battery_level, recorded_at")
         .in("device_id", deviceIds)
         .order("recorded_at", { ascending: false })
         .limit(500);
