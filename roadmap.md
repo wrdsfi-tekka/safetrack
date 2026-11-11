@@ -7,4 +7,5 @@
 - [ ] Connect remaining app workflows (separate follow-up)
 - [ ] Families/orgs, invitations & consent, devices
 - [ ] Location ingestion, live map, history, geofences, alerts, SOS
+- [ ] Recorded family history: date/device filters, bounded route overview, paginated chronological records, distance/movement estimates and inferred dwell periods
 - [ ] Reports, audit log, admin tools
