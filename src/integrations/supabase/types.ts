@@ -1291,6 +1291,10 @@ export type Database = {
       can_team: { Args: { o: string; t: string }; Returns: boolean }
       can_workspace: { Args: { f: string; o: string }; Returns: boolean }
       create_family: { Args: { p_name: string }; Returns: string }
+      family_history_overview: {
+        Args: { p_device: string; p_end: string; p_start: string }
+        Returns: Json
+      }
       family_owner: { Args: { f: string }; Returns: boolean }
       family_roster: {
         Args: { p_family: string }
@@ -1308,6 +1312,10 @@ export type Database = {
       grant_device_access: {
         Args: { p_device: string; p_grantee: string; p_history: boolean }
         Returns: string
+      }
+      history_distance: {
+        Args: { lat1: number; lat2: number; lng1: number; lng2: number }
+        Returns: number
       }
       in_family: { Args: { f: string }; Returns: boolean }
       invite_family_member: {
