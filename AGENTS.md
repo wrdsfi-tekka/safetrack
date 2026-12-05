@@ -21,3 +21,4 @@
 - Account status is enforced by restrictive RLS on every application table, while protected server operations use authenticated middleware and user-scoped clients; no frontend authorization substitutes for RLS.
 - A single root session provider owns identity transitions and recovery state; sign-out cancels and clears queries before ending the session and replacing the route.
 - Signup creates display-only profiles without assigning privileges; tenant roles come from accepted protected memberships and platform roles require MFA.
+- Family location history uses an RLS-respecting invoker aggregate for bounded route samples and summaries, plus keyset-paginated raw points; this avoids downloading full days while retaining consent checks.

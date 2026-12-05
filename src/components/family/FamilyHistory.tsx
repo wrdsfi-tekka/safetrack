@@ -46,7 +46,7 @@ function HistoryResults({device,start,end}:{device:string;start:string;end:strin
   const [selected,setSelected]=useState<RecordedPoint|null>(null);
   const select=useCallback((p:RecordedPoint)=>setSelected(p),[]);
   if(overview.isPending||records.isPending)return <LoadingRows/>;
-  if(overview.error||records.error)return <ErrorState body={(overview.error??records.error)?.message} onRetry={()=>{void overview.refetch();void records.refetch();}}/>;
+  if(overview.error||records.error)return <ErrorState body={(overview.error??records.error)?.message??'History could not be loaded.'} onRetry={()=>{void overview.refetch();void records.refetch();}}/>;
   const data=overview.data;
   if(!data?.count)return <EmptyState icon={MapPin} title="No recorded history" body="No points are available for this device and time range. History requires active sharing consent."/>;
   const points=records.data?.pages.flatMap(page=>page.points)??[];
