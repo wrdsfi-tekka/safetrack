@@ -30,6 +30,7 @@ export type Database = {
           subject_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_by?: string | null
           created_at?: string
@@ -118,6 +119,7 @@ export type Database = {
           request_id: string | null
           subject_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -181,6 +183,7 @@ export type Database = {
           organization_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -219,6 +222,7 @@ export type Database = {
           subject_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           can_view_history?: boolean
           consent_version: string
@@ -276,6 +280,7 @@ export type Database = {
           subject_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           battery_level?: number | null
           created_at?: string
@@ -335,6 +340,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -374,6 +380,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -426,6 +433,7 @@ export type Database = {
           subject_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_id: string
@@ -477,6 +485,7 @@ export type Database = {
           safe_place_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           enabled?: boolean
@@ -551,6 +560,7 @@ export type Database = {
           tracking_session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number | null
           altitude?: number | null
@@ -617,6 +627,7 @@ export type Database = {
           tracking_session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number | null
           altitude?: number | null
@@ -678,6 +689,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           alert_id?: string | null
           body: string
@@ -729,6 +741,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -777,6 +790,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -812,6 +826,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_status?: string
           avatar_url?: string | null
@@ -842,6 +857,7 @@ export type Database = {
           organization_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -891,6 +907,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           can_manage?: boolean
           created_at?: string
@@ -942,6 +959,7 @@ export type Database = {
           organization_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department_id?: string | null
@@ -986,6 +1004,7 @@ export type Database = {
           subject_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           consent_authorization_id: string
           created_at?: string
@@ -1037,6 +1056,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -1111,6 +1131,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_by?: string | null
           created_at?: string
@@ -1157,6 +1178,7 @@ export type Database = {
           updated_at: string
           visit_id: string
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number | null
           altitude?: number | null
@@ -1221,6 +1243,7 @@ export type Database = {
           team_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_name: string
           created_at?: string
@@ -1281,8 +1304,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      account_access: { Args: never; Returns: Json }
-      account_active: { Args: never; Returns: boolean }
+      account_access: { Args: Record<PropertyKey, never>; Returns: Json }
+      account_active: { Args: Record<PropertyKey, never>; Returns: boolean }
       can_device: { Args: { d: string; history?: boolean }; Returns: boolean }
       can_subject: {
         Args: { f: string; o: string; u: string }
@@ -1327,9 +1350,12 @@ export type Database = {
         }
         Returns: string
       }
-      is_controlled_admin: { Args: never; Returns: boolean }
+      is_controlled_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       my_family_invitations: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           family_id: string
           family_name: string
